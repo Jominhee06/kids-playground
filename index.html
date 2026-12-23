@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ff8fbd">
+<meta name="description" content="귀여운 동물 친구들과 함께하는 어린이 미니게임 놀이터">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="./manifest.json">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
+<title>꼬마 친구들의 신나는 놀이터</title>
+<style>
+:root{--pink:#ff8fbd;--deep:#ef5799;--pale:#fff0f6;--cream:#fffafc;--purple:#a98be8;--mint:#9be5d0;--yellow:#ffe28a;--ink:#594454;--shadow:0 8px 22px #d76b9820}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#fff0f6,#fff9ed 55%,#f2edff);color:var(--ink);font-family:"Arial","Malgun Gothic",sans-serif;min-height:100vh}
+button,input,select{font:inherit}button{border:0;cursor:pointer;color:inherit}.app{max-width:980px;margin:auto;padding:14px 14px 90px}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 4px 18px}.brand{display:flex;align-items:center;gap:10px}.logo{width:52px;height:52px;border-radius:18px;background:white;display:grid;place-items:center;font-size:30px;box-shadow:var(--shadow)}h1{font-size:clamp(18px,4vw,25px);margin:0;color:#d94e91}.sub{font-size:12px;color:#a77d96;margin-top:4px}.topstats{display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end}.pill{background:#fff;border:1px solid #ffe0ed;border-radius:30px;padding:8px 11px;font-size:13px;box-shadow:0 3px 10px #d76b9810}
+.panel{background:#ffffffd9;border:1px solid #fff;border-radius:24px;padding:17px;box-shadow:var(--shadow);margin:12px 0}.hero{background:linear-gradient(115deg,#ffd8e9,#ffe9f0 55%,#e9ddff);position:relative;overflow:hidden;min-height:160px;display:flex;align-items:center;justify-content:space-between;gap:12px}.hero h2{font-size:clamp(21px,5vw,30px);margin:0 0 8px;color:#bd4b84}.hero p{margin:0;line-height:1.55;font-size:14px}.hero-art{font-size:clamp(54px,13vw,90px);filter:drop-shadow(0 8px 5px #b95d8a20)}.btn{padding:11px 15px;border-radius:15px;background:var(--pink);color:white;font-weight:700;box-shadow:0 4px 0 #e56c9e;margin:4px}.btn:active{transform:translateY(2px);box-shadow:0 2px 0 #e56c9e}.btn.secondary{background:#b69be9;box-shadow:0 4px 0 #987acb}.btn.mint{background:#78cdb6;box-shadow:0 4px 0 #55ad95}.btn.soft{background:#fff0f6;color:#cf568e;box-shadow:none;border:1px solid #ffd4e5}.btn.small{padding:8px 11px;font-size:13px}.section-title{display:flex;align-items:center;justify-content:space-between;margin:20px 4px 10px}.section-title h3{margin:0;color:#b84f83;font-size:18px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:11px}.game-card,.mini-card{background:#fff;border:1px solid #ffe1ed;border-radius:20px;padding:14px;text-align:center;box-shadow:0 5px 15px #d76b9810}.game-card{cursor:pointer;transition:.15s}.game-card:active{transform:scale(.97)}.game-emoji{font-size:38px;display:block;margin-bottom:8px}.game-card b{display:block;font-size:14px}.game-card small{display:block;color:#aa8b9e;margin-top:5px}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.space{justify-content:space-between}.muted{color:#a88c9e;font-size:13px}.hidden{display:none!important}.nav{position:fixed;bottom:0;left:0;right:0;z-index:5;background:#fffF;border-top:1px solid #ffe0ec;backdrop-filter:blur(12px);display:flex;justify-content:center;padding:8px max(8px,env(safe-area-inset-left)) calc(8px + env(safe-area-inset-bottom));gap:4px}.nav button{flex:1;max-width:150px;background:transparent;border-radius:14px;padding:8px 3px;font-size:12px;color:#a17c94}.nav button span{display:block;font-size:20px;margin-bottom:3px}.nav button.active{background:#fff0f6;color:#d64f91;font-weight:bold}
+.screen{display:none}.screen.active{display:block}.gamebox{min-height:330px;text-align:center}.gamebox h2{color:#c34d86}.game-area{background:#fff8fb;border:2px dashed #ffd0e3;border-radius:20px;padding:16px;margin:12px 0;min-height:190px;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:10px}.big-emoji{font-size:58px}.choice{background:white;border:2px solid #ffd6e7;border-radius:15px;padding:12px 16px;font-size:20px;min-width:60px}.choice:active{background:#ffe1ee}.feedback{font-weight:bold;color:#d34f91;min-height:25px;margin:8px}.game-footer{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.field{padding:11px 13px;border:1px solid #f3c6d9;border-radius:12px;background:#fff;width:min(100%,260px);color:var(--ink)}
+.character{font-size:45px}.locked{opacity:.48;filter:grayscale(1)}.character-card{position:relative}.character-card .price{font-size:12px;color:#c65a8f;margin-top:5px}.tag{background:#fff0f6;color:#cf568e;border-radius:20px;padding:4px 8px;font-size:11px;display:inline-block}
+.modal{position:fixed;inset:0;background:#54334780;z-index:10;display:grid;place-items:center;padding:16px}.modalbox{background:#fff;border-radius:24px;padding:22px;width:min(100%,440px);box-shadow:var(--shadow);text-align:center}.modalbox h2{color:#c94d89}.toast{position:fixed;left:50%;bottom:88px;transform:translateX(-50%);background:#65465a;color:#fff;padding:10px 17px;border-radius:30px;z-index:20;font-size:13px}
+canvas{background:white;border:2px solid #ffd4e5;border-radius:16px;touch-action:none;max-width:100%}
+@media(min-width:700px){.app{padding-top:22px}.hero{padding:24px 30px}.grid{grid-template-columns:repeat(5,1fr)}}
+</style>
+</head>
+<body>
+<div class="app">
+<header><div class="brand"><div class="logo">🧸</div><div><h1>꼬마 친구들의 신나는 놀이터</h1><div class="sub">웃음꽃이 피어나는 우리들의 놀이 시간!</div></div></div><div class="topstats"><button class="btn soft small" onclick="toggleMusic()" id="musicButton">🎵 음악 켜기</button><div class="pill">⭐ <b id="starCount">0</b></div><div class="pill">🏅 <b id="trophyCount">0</b></div></div></header>
+
+<section id="welcome" class="panel hero">
+ <div><h2 id="welcomeTitle">안녕, 꼬마 친구! 💗</h2><p>오늘은 어떤 게임을 해볼까?<br>재미있게 놀고 별을 모아보자!</p><div class="row" style="margin-top:12px"><input id="childName" class="field" maxlength="12" placeholder="어린이 이름을 입력해요"><button class="btn" onclick="saveName()">놀이터 입장!</button></div></div><div class="hero-art">🐰🌸</div>
+</section>
+
+<main>
+<section id="homeScreen" class="screen active">
+ <div class="panel hero"><div><h2>오늘도 신나게 놀아봐! 🌈</h2><p id="homeGreeting">귀여운 친구들이 기다리고 있어요.</p><button class="btn" onclick="showScreen('gamesScreen')">게임 시작하기 🎮</button></div><div class="hero-art" id="heroCharacter">🐻</div></div>
+ <div class="section-title"><h3>🎮 인기 미니게임 10종</h3><span class="muted">게임을 눌러 시작해요</span></div>
+ <div class="grid" id="homeGames"></div>
+ <div class="panel"><div class="row space"><b>🎁 오늘의 출석 선물</b><span class="tag" id="attendanceStatus">오늘 보상 받기</span></div><p class="muted">매일 놀이터에 방문하면 별 5개를 받을 수 있어요.</p><button class="btn mint" onclick="claimAttendance()">출석 보상 받기 ⭐</button></div>
+</section>
+
+<section id="gamesScreen" class="screen"><div class="section-title"><h3>🎮 미니게임 놀이터</h3><select id="difficulty" class="field" style="width:auto" onchange="setDifficulty(this.value)"><option value="easy">쉬움</option><option value="normal">보통</option><option value="hard">도전!</option></select></div><div class="grid" id="allGames"></div></section>
+<section id="shopScreen" class="screen"><div class="section-title"><h3>🛍️ 별빛 상점</h3><span>보유 ⭐ <b id="shopStars">0</b></span></div><p class="muted">게임을 하며 모은 별로 새로운 친구를 만나요!</p><div class="grid" id="shopGrid"></div><div class="section-title"><h3>🎀 꾸미기 옷장</h3></div><div class="grid" id="wardrobe"></div></section>
+<section id="recordsScreen" class="screen"><div class="section-title"><h3>🏆 나의 기록과 트로피</h3></div><div class="panel"><b>🏅 모은 트로피</b><div id="trophies" class="row" style="margin-top:12px"></div></div><div class="panel"><b>📒 게임별 최고 점수</b><div id="records" style="margin-top:10px"></div></div></section>
+<section id="parentScreen" class="screen"><div class="section-title"><h3>👨‍👩‍👧 보호자 설정</h3></div><div class="panel"><p class="muted">보호자가 하루 이용 시간을 정할 수 있어요. 이 설정은 현재 기기의 브라우저에 저장됩니다.</p><label>하루 이용 시간</label><select id="timeLimit" class="field" onchange="saveLimit(this.value)"><option value="0">시간 제한 없음</option><option value="15">15분</option><option value="30">30분</option><option value="45">45분</option><option value="60">60분</option></select><p id="timeStatus" class="muted"></p><hr style="border:0;border-top:1px solid #ffe0ec;margin:18px 0"><label>어린이 이름 변경</label><div class="row" style="margin-top:8px"><input id="rename" class="field" placeholder="새 이름"><button class="btn small" onclick="renameChild()">저장</button></div><button class="btn soft small" onclick="resetProgress()">저장된 게임 기록 초기화</button></div></section>
+
+<section id="playScreen" class="screen">
+ <div class="row space"><button class="btn soft small" onclick="leaveGame()">← 놀이터로</button><span class="tag" id="gameDifficultyLabel">쉬움</span></div>
+ <div class="panel gamebox"><h2 id="gameTitle">게임</h2><p class="muted" id="gameInstructions"></p><div class="game-footer"><span>⭐ 이번 점수: <b id="roundScore">0</b></span><span>최고 점수: <b id="bestScore">0</b></span></div><div id="gameArea" class="game-area"></div><div id="feedback" class="feedback"></div><div class="row" style="justify-content:center"><button class="btn" id="startGameBtn" onclick="startCurrentGame()">시작하기</button><button class="btn soft" onclick="leaveGame()">그만하기</button></div></div>
+</section>
+</main>
+</div>
+
+<nav class="nav">
+<button class="active" data-screen="homeScreen" onclick="showScreen('homeScreen')"><span>🏡</span>홈</button>
+<button data-screen="gamesScreen" onclick="showScreen('gamesScreen')"><span>🎮</span>게임</button>
+<button data-screen="shopScreen" onclick="showScreen('shopScreen')"><span>🛍️</span>상점</button>
+<button data-screen="recordsScreen" onclick="showScreen('recordsScreen')"><span>🏆</span>기록</button>
+<button data-screen="parentScreen" onclick="showScreen('parentScreen')"><span>⚙️</span>보호자</button>
+</nav>
+<div id="modal" class="modal hidden"><div class="modalbox"><div style="font-size:48px">🎉</div><h2 id="modalTitle">참 잘했어요!</h2><p id="modalText"></p><button class="btn" onclick="closeModal()">계속 놀기</button></div></div>
+<div id="toast" class="toast hidden"></div>
+
+<script>
+const games=[
+{id:'balloon',name:'풍선 터뜨리기',emoji:'🎈',desc:'알록달록 풍선을 톡톡 터뜨려요!'},
+{id:'memory',name:'기억력 카드',emoji:'🃏',desc:'같은 그림 카드 두 장을 찾아요.'},
+{id:'number',name:'숫자 맞히기',emoji:'🔢',desc:'숨겨진 숫자를 찾아보세요.'},
+{id:'animal',name:'동물 이름 퀴즈',emoji:'🐶',desc:'그림 속 동물의 이름을 골라요.'},
+{id:'bubble',name:'비눗방울 톡톡',emoji:'🫧',desc:'반짝이는 비눗방울을 눌러요.'},
+{id:'puzzle',name:'숫자 순서 퍼즐',emoji:'🧩',desc:'숫자를 작은 순서부터 눌러요.'},
+{id:'race',name:'꼬마 자동차 경주',emoji:'🏎️',desc:'버튼을 눌러 결승선까지 달려요.'},
+{id:'fruit',name:'과일 바구니',emoji:'🍓',desc:'맛있는 과일을 골라 점수를 얻어요.'},
+{id:'mole',name:'두더지 잡기',emoji:'🐹',desc:'나타나는 두더지를 빠르게 눌러요.'},
+{id:'draw',name:'알록달록 그림 그리기',emoji:'🎨',desc:'마음껏 그림을 그리고 저장해요.'}
+];
+const characters=[{id:'bear',name:'곰돌이',emoji:'🐻',price:0},{id:'rabbit',name:'토끼',emoji:'🐰',price:0},{id:'cat',name:'고양이',emoji:'🐱',price:10},{id:'dog',name:'강아지',emoji:'🐶',price:10},{id:'fox',name:'여우',emoji:'🦊',price:20},{id:'panda',name:'판다',emoji:'🐼',price:25},{id:'penguin',name:'펭귄',emoji:'🐧',price:30},{id:'unicorn',name:'유니콘',emoji:'🦄',price:40}];
+const accessories=[{id:'none',name:'기본',emoji:'😊',price:0},{id:'crown',name:'왕관',emoji:'👑',price:8},{id:'bow',name:'리본',emoji:'🎀',price:6},{id:'glasses',name:'안경',emoji:'🤓',price:8},{id:'flower',name:'꽃장식',emoji:'🌸',price:10},{id:'hat',name:'모자',emoji:'🎩',price:10}];
+const defaultState={name:'',stars:0,unlocked:['bear','rabbit'],character:'bear',accessory:'none',difficulty:'easy',records:{},trophies:[],lastAttendance:'',limit:0,playedSeconds:0,dayKey:''};
+let state=loadState(), currentGame=null, score=0, timer=null, gameData={}, audioCtx=null, musicOn=false, musicTimer=null, startedAt=Date.now();
+function loadState(){try{return {...defaultState,...JSON.parse(localStorage.getItem('kids_playground_complete_v1')||'{}')}}catch(e){return {...defaultState}}}
+function save(){localStorage.setItem('kids_playground_complete_v1',JSON.stringify(state));refresh()}
+function refresh(){document.getElementById('starCount').textContent=state.stars;document.getElementById('trophyCount').textContent=state.trophies.length;document.getElementById('shopStars').textContent=state.stars;document.getElementById('heroCharacter').textContent=charEmoji()+accessoryEmoji();document.getElementById('welcomeTitle').textContent=state.name?`안녕, ${state.name} 친구! 💗`:'안녕, 꼬마 친구! 💗';document.getElementById('homeGreeting').textContent=state.name?`${state.name} 친구, 오늘도 재미있게 놀아봐요!`:'귀여운 친구들이 기다리고 있어요.';document.getElementById('attendanceStatus').textContent=state.lastAttendance===today()?'오늘 보상 받았어요 ✓':'오늘 보상 받기';document.getElementById('difficulty').value=state.difficulty;document.getElementById('timeLimit').value=state.limit;document.getElementById('rename').value=state.name;renderGames();renderShop();renderRecords()}
+function today(){return new Date().toLocaleDateString('sv-SE')}
+function charEmoji(){return characters.find(c=>c.id===state.character)?.emoji||'🐻'}
+function accessoryEmoji(){return accessories.find(a=>a.id===state.accessory)?.emoji==='😊'?'':accessories.find(a=>a.id===state.accessory)?.emoji||''}
+function saveName(){let v=document.getElementById('childName').value.trim();if(!v){toast('이름을 입력해 주세요!');return}state.name=v;save();document.getElementById('welcome').classList.add('hidden');toast(`${v} 친구, 환영해요!`)}
+function renameChild(){state.name=document.getElementById('rename').value.trim();save();toast('이름을 저장했어요!')}
+function showScreen(id){if(id!=='playScreen'&&currentGame)stopGame();document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.screen===id));if(id==='parentScreen')updateTimeStatus()}
+function renderGames(){const cards=games.map(g=>`<button class="game-card" onclick="openGame('${g.id}')"><span class="game-emoji">${g.emoji}</span><b>${g.name}</b><small>${g.desc}</small></button>`).join('');document.getElementById('homeGames').innerHTML=games.slice(0,5).map(g=>`<button class="game-card" onclick="openGame('${g.id}')"><span class="game-emoji">${g.emoji}</span><b>${g.name}</b><small>최고 ${state.records[g.id]||0}점</small></button>`).join('');document.getElementById('allGames').innerHTML=cards}
+function setDifficulty(v){state.difficulty=v;save()}
+function renderShop(){document.getElementById('shopGrid').innerHTML=characters.map(c=>{let own=state.unlocked.includes(c.id),selected=state.character===c.id;return `<div class="mini-card character-card ${own?'':'locked'}"><div class="character">${c.emoji}</div><b>${c.name}</b><div class="price">${own?(selected?'선택 중':'보유 중'):`⭐ ${c.price}`}</div><button class="btn small ${own?'soft':''}" onclick="characterAction('${c.id}')">${own?(selected?'사용 중':'선택'):'잠금 해제'}</button></div>`}).join('');document.getElementById('wardrobe').innerHTML=accessories.map(a=>{let own=a.price===0||state.unlocked.includes('acc_'+a.id);return `<div class="mini-card"><div class="character">${a.emoji}</div><b>${a.name}</b><div class="price">${own?'보유 중':'⭐ '+a.price}</div><button class="btn small ${own?'soft':''}" onclick="accessoryAction('${a.id}')">${own?(state.accessory===a.id?'사용 중':'착용'):'구매'}</button></div>`}).join('')}
+function characterAction(id){let c=characters.find(x=>x.id===id);if(state.unlocked.includes(id)){state.character=id;save();toast(`${c.name} 친구를 선택했어요!`)}else if(state.stars>=c.price){state.stars-=c.price;state.unlocked.push(id);state.character=id;save();toast(`${c.name} 친구를 만났어요!`)}else toast('별이 조금 더 필요해요!')}
+function accessoryAction(id){let a=accessories.find(x=>x.id===id);let key='acc_'+id;if(a.price&&!state.unlocked.includes(key)){if(state.stars<a.price){toast('별이 조금 더 필요해요!');return}state.stars-=a.price;state.unlocked.push(key)}state.accessory=id;save();toast(`${a.name} 장식을 착용했어요!`)}
+function renderRecords(){document.getElementById('records').innerHTML=games.map(g=>`<div class="row space" style="padding:8px;border-bottom:1px solid #ffedf4"><span>${g.emoji} ${g.name}</span><b>${state.records[g.id]||0}점</b></div>`).join('');let names=['첫 게임 완료','게임 5회 도전','별 20개 모으기','모든 동물 친구 만나기','그림 그리기'];document.getElementById('trophies').innerHTML=names.map((n,i)=>`<span class="tag" style="opacity:${state.trophies.includes(i)?1:.35}">🏅 ${n}</span>`).join('')}
+function claimAttendance(){if(state.lastAttendance===today()){toast('오늘 출석 선물은 이미 받았어요!');return}state.lastAttendance=today();state.stars+=5;save();toast('출석 선물 별 5개를 받았어요! ⭐');sound('win')}
+function toast(msg){let el=document.getElementById('toast');el.textContent=msg;el.classList.remove('hidden');setTimeout(()=>el.classList.add('hidden'),2200)}
+function openGame(id){currentGame=games.find(g=>g.id===id);score=0;document.getElementById('gameTitle').textContent=currentGame.emoji+' '+currentGame.name;document.getElementById('gameInstructions').textContent=currentGame.desc;document.getElementById('roundScore').textContent='0';document.getElementById('bestScore').textContent=state.records[id]||0;document.getElementById('feedback').textContent='준비되면 시작하기를 눌러요!';document.getElementById('gameArea').innerHTML='<div class="big-emoji">🌟</div>';document.getElementById('startGameBtn').classList.remove('hidden');showScreen('playScreen')}
+function startCurrentGame(){if(!currentGame)return;score=0;gameData={};document.getElementById('roundScore').textContent='0';document.getElementById('feedback').textContent='힘내요! 할 수 있어요 💗';document.getElementById('startGameBtn').classList.add('hidden');sound('click');const id=currentGame.id;const area=document.getElementById('gameArea');let diff=state.difficulty;
+if(id==='balloon'||id==='bubble'){let emojis=id==='balloon'?['🎈','🎈','🎈','🎈','🎈','🎈','🎈','🎈']:['🫧','🫧','🫧','🫧','🫧','🫧','🫧','🫧'];area.innerHTML=emojis.map((e,i)=>`<button class="choice" style="font-size:34px" onclick="hitItem(this,1)">${e}</button>`).join('');startRoundTimer(18)}
+else if(id==='memory'){let symbols=['🐶','🐱','🐰','🐻'];if(diff==='normal')symbols.push('🦊','🐼');if(diff==='hard')symbols.push('🐧','🦄');let arr=[...symbols,...symbols].sort(()=>Math.random()-.5);gameData={arr,open:[],matched:[]};area.innerHTML=arr.map((e,i)=>`<button class="choice" id="card${i}" onclick="flipCard(${i})" style="width:62px;height:70px">❔</button>`).join('');}
+else if(id==='number'){let max=diff==='easy'?5:diff==='normal'?10:20;gameData={answer:Math.ceil(Math.random()*max),tries:0,max};area.innerHTML=`<div style="width:100%"><p>1부터 ${max}까지 숫자 중 하나예요!</p><input id="guess" class="field" type="number" min="1" max="${max}" placeholder="숫자 입력"><button class="btn" onclick="guessNumber()">확인</button></div>`}
+else if(id==='animal'){let qs=[['🐶','강아지',['고양이','강아지','토끼']],['🐱','고양이',['곰','고양이','여우']],['🐰','토끼',['토끼','판다','강아지']],['🦊','여우',['여우','고양이','펭귄']],['🐼','판다',['곰','판다','토끼']]];gameData={qs:qs.sort(()=>Math.random()-.5),n:0};showAnimal()}
+else if(id==='puzzle'){let n=diff==='easy'?4:diff==='normal'?6:8;gameData={next:1,n};area.innerHTML=`<p style="width:100%">숫자를 1부터 차례대로 눌러요!</p>`+[...Array(n)].map((_,i)=>i+1).sort(()=>Math.random()-.5).map(x=>`<button class="choice" onclick="sequenceTap(${x},this)">${x}</button>`).join('')}
+else if(id==='race'){gameData={steps:0,target:diff==='easy'?8:diff==='normal'?12:16};area.innerHTML=`<div style="width:100%;font-size:44px">🏁</div><div id="carTrack" style="width:100%;background:#ffe4ef;border-radius:30px;padding:8px;text-align:left"><span id="car" style="font-size:32px;display:inline-block">🏎️</span></div><p>달리기 버튼을 빠르게 눌러요!</p><button class="btn" onclick="raceStep()">부릉부릉! 🚗</button>`}
+else if(id==='fruit'){let fruits=['🍎','🍓','🍊','🍇','🍉','🍌','🍍','🥝'];area.innerHTML=fruits.map(f=>`<button class="choice" style="font-size:32px" onclick="hitItem(this,1)">${f}</button>`).join('');startRoundTimer(18)}
+else if(id==='mole'){gameData={left:10};area.innerHTML='<div style="width:100%;font-size:14px">두더지가 나오면 얼른 눌러요!</div><button id="mole" class="choice" style="font-size:48px" onclick="moleHit()">🕳️</button>';showMole()}
+else if(id==='draw'){area.innerHTML=`<div style="width:100%"><canvas id="drawing" width="600" height="330"></canvas><div class="row" style="justify-content:center;margin-top:8px"><button class="btn small" onclick="setDrawColor('#ff6fae')">분홍</button><button class="btn small secondary" onclick="setDrawColor('#8f78d8')">보라</button><button class="btn small mint" onclick="setDrawColor('#53b99c')">초록</button><button class="btn soft small" onclick="clearCanvas()">지우기</button><button class="btn small" onclick="finishDraw()">그림 저장하고 완료</button></div></div>`;initCanvas()}
+}
+function addScore(n){score+=n;document.getElementById('roundScore').textContent=score;sound('pop')}
+function hitItem(el,n){if(el.disabled)return;el.disabled=true;el.style.opacity='.25';addScore(n);if([...document.querySelectorAll('#gameArea button')].every(b=>b.disabled))finishGame()}
+function startRoundTimer(sec){gameData.time=sec;timer=setInterval(()=>{gameData.time--;document.getElementById('feedback').textContent=`남은 시간 ${gameData.time}초`;if(gameData.time<=0){clearInterval(timer);finishGame()}},1000)}
+function flipCard(i){if(gameData.open.length===2||gameData.matched.includes(i)||gameData.open.includes(i))return;let b=document.getElementById('card'+i);b.textContent=gameData.arr[i];gameData.open.push(i);if(gameData.open.length===2){let [a,c]=gameData.open;if(gameData.arr[a]===gameData.arr[c]){gameData.matched.push(a,c);addScore(2);gameData.open=[];if(gameData.matched.length===gameData.arr.length)finishGame()}else setTimeout(()=>{document.getElementById('card'+a).textContent='❔';document.getElementById('card'+c).textContent='❔';gameData.open=[]},700)}}
+function guessNumber(){let v=Number(document.getElementById('guess').value);if(!v){toast('숫자를 입력해 주세요!');return}gameData.tries++;if(v===gameData.answer){addScore(Math.max(3,10-gameData.tries));finishGame()}else document.getElementById('feedback').textContent=v<gameData.answer?'더 큰 숫자예요! ⬆️':'더 작은 숫자예요! ⬇️'}
+function showAnimal(){let q=gameData.qs[gameData.n];document.getElementById('gameArea').innerHTML=`<div style="width:100%"><div class="big-emoji">${q[0]}</div><p>이 동물의 이름은 무엇일까요?</p>${q[2].sort(()=>Math.random()-.5).map(x=>`<button class="choice" onclick="animalAnswer('${x}')">${x}</button>`).join('')}</div>`}
+function animalAnswer(v){let q=gameData.qs[gameData.n];if(v===q[1]){addScore(2);gameData.n++;if(gameData.n>=gameData.qs.length)finishGame();else showAnimal()}else{document.getElementById('feedback').textContent='다시 생각해 볼까요? 😊';sound('wrong')}}
+function sequenceTap(n,el){if(n!==gameData.next){document.getElementById('feedback').textContent='숫자 순서를 다시 확인해요!';sound('wrong');return}el.disabled=true;el.style.opacity='.25';addScore(1);gameData.next++;if(gameData.next>gameData.n)finishGame()}
+function raceStep(){gameData.steps++;addScore(1);let pct=Math.min(100,gameData.steps/gameData.target*100);document.getElementById('car').style.marginLeft=pct+'%';if(gameData.steps>=gameData.target)finishGame()}
+function showMole(){let b=document.getElementById('mole');if(!b)return;b.textContent=['🐹','🐭','🕳️'][Math.floor(Math.random()*3)];timer=setTimeout(()=>{if(gameData.left>0){gameData.left--;showMole()}else finishGame()},900)}
+function moleHit(){clearTimeout(timer);addScore(1);if(gameData.left<=0){finishGame();return}gameData.left--;showMole()}
+function initCanvas(){let c=document.getElementById('drawing'),ctx=c.getContext('2d');ctx.fillStyle='white';ctx.fillRect(0,0,c.width,c.height);ctx.lineWidth=9;ctx.lineCap='round';ctx.strokeStyle='#ff6fae';let draw=false;function pos(e){let r=c.getBoundingClientRect();return {x:(e.clientX-r.left)*c.width/r.width,y:(e.clientY-r.top)*c.height/r.height}}c.addEventListener('pointerdown',e=>{draw=true;let p=pos(e);ctx.beginPath();ctx.moveTo(p.x,p.y);c.setPointerCapture(e.pointerId)});c.addEventListener('pointermove',e=>{if(!draw)return;let p=pos(e);ctx.lineTo(p.x,p.y);ctx.stroke()});c.addEventListener('pointerup',()=>draw=false);c.addEventListener('pointercancel',()=>draw=false);gameData.ctx=ctx}
+function setDrawColor(c){if(gameData.ctx)gameData.ctx.strokeStyle=c}
+function clearCanvas(){let c=document.getElementById('drawing');gameData.ctx.clearRect(0,0,c.width,c.height);gameData.ctx.fillStyle='white';gameData.ctx.fillRect(0,0,c.width,c.height)}
+function finishDraw(){finishGame()}
+function finishGame(){clearInterval(timer);clearTimeout(timer);timer=null;if(!currentGame)return;let id=currentGame.id;let reward=Math.max(1,Math.ceil(score/2));state.stars+=reward;state.records[id]=Math.max(state.records[id]||0,score);if(!state.trophies.includes(0))state.trophies.push(0);state.gamesPlayed=(state.gamesPlayed||0)+1;if(state.gamesPlayed>=5&&!state.trophies.includes(1))state.trophies.push(1);if(state.stars>=20&&!state.trophies.includes(2))state.trophies.push(2);if(state.unlocked.filter(x=>!x.startsWith('acc_')).length>=characters.length&&!state.trophies.includes(3))state.trophies.push(3);if(id==='draw'&&!state.trophies.includes(4))state.trophies.push(4);save();document.getElementById('feedback').textContent=`참 잘했어요! 별 ${reward}개를 받았어요 ⭐`;document.getElementById('startGameBtn').textContent='한 번 더 하기';document.getElementById('startGameBtn').classList.remove('hidden');document.getElementById('bestScore').textContent=state.records[id];sound('win');showModal('참 잘했어요! 🎉',`이번 점수 ${score}점 · 별 ${reward}개를 받았어요!`)}
+function showModal(t,m){document.getElementById('modalTitle').textContent=t;document.getElementById('modalText').textContent=m;document.getElementById('modal').classList.remove('hidden')}
+function closeModal(){document.getElementById('modal').classList.add('hidden')}
+function stopGame(){clearInterval(timer);clearTimeout(timer);timer=null}
+function leaveGame(){stopGame();currentGame=null;showScreen('gamesScreen')}
+function saveLimit(v){state.limit=Number(v);state.playedSeconds=0;state.dayKey=today();save();updateTimeStatus()}
+function updateTimeStatus(){let m=Math.floor((state.playedSeconds||0)/60);document.getElementById('timeStatus').textContent=state.limit?`오늘 사용 시간: ${m}분 / ${state.limit}분`:'현재 시간 제한이 설정되어 있지 않아요.'}
+function resetProgress(){if(!confirm('모든 별, 기록, 캐릭터 해제 정보를 초기화할까요?'))return;localStorage.removeItem('kids_playground_complete_v1');state={...defaultState};save();toast('기록을 초기화했어요.')}
+setInterval(()=>{if(state.dayKey!==today()){state.dayKey=today();state.playedSeconds=0;limitNotified=false;save()}if(state.limit){state.playedSeconds=(state.playedSeconds||0)+1;if(state.playedSeconds>=state.limit*60&&!limitNotified){limitNotified=true;stopGame();showScreen('parentScreen');showModal('오늘은 여기까지! 💗','오늘 정해진 놀이 시간이 끝났어요. 내일 또 만나요!')}}},1000);
+function sound(type){try{audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();let o=audioCtx.createOscillator(),g=audioCtx.createGain();o.connect(g);g.connect(audioCtx.destination);let f={click:500,pop:780,win:950,wrong:180}[type]||500;o.frequency.value=f;o.type='sine';g.gain.setValueAtTime(.08,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+.18);o.start();o.stop(audioCtx.currentTime+.18)}catch(e){}}
+function toggleMusic(){musicOn=!musicOn;if(musicOn){musicTimer=setInterval(()=>sound('click'),900)}else clearInterval(musicTimer);document.getElementById('musicButton').textContent=musicOn?'🎵 음악 끄기':'🎵 음악 켜기';toast(musicOn?'배경 소리 켜짐':'배경 소리 꺼짐')}
+refresh();if(state.name)document.getElementById('welcome').classList.add('hidden');
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(err=>console.log('SW 등록 실패',err)))}
+</script>
+</body></html>
